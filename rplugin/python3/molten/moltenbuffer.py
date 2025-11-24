@@ -241,14 +241,16 @@ class MoltenKernel:
             for span, msg_id in list(self.execution_msg_ids.items()):
                 if span not in self.outputs:
                     # Cell was deleted, clean up msg_id tracking
-                    del self.execution_msg_ids[span]
+                    if span in self.execution_msg_ids:
+                        del self.execution_msg_ids[span]
                     continue
 
                 output = self.outputs[span].output
 
                 if output.status == OutputStatus.DONE:
                     # Clean up completed execution
-                    del self.execution_msg_ids[span]
+                    if span in self.execution_msg_ids:
+                        del self.execution_msg_ids[span]
 
                     if self.options.auto_open_html_in_browser:
                         self.open_in_browser(silent=True)
